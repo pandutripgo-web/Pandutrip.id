@@ -1,0 +1,740 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071725">
+
+<title>Pandu Trip | Adventure Guidance</title>
+
+<meta name="description" content="Temukan perjalanan seru bersama Pandu Trip. Open Trip Desember 2026.">
+
+<style>
+:root {
+  --bg: #071725;
+  --card: #10283a;
+  --blue: #168bd9;
+  --blue2: #07518e;
+  --white: #f5f8fb;
+  --muted: #a9bdcb;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: Arial, sans-serif;
+  line-height: 1.5;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.container {
+  width: min(100% - 30px, 680px);
+  margin: auto;
+}
+
+/* NAVBAR */
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: #071725ed;
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid #ffffff20;
+}
+
+.navbar {
+  height: 65px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.logo img {
+  width: 43px;
+  height: 43px;
+  object-fit: contain;
+}
+
+.nav-btn {
+  background: var(--blue);
+  padding: 10px 15px;
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+/* HERO */
+
+.hero {
+  padding: 18px 0 25px;
+}
+
+.hero-content {
+  min-height: 490px;
+  border-radius: 23px;
+  background:
+    linear-gradient(
+      to bottom,
+      #07172530,
+      #071725f5
+    ),
+    url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=85")
+    center/cover;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  text-align: center;
+  padding: 25px 15px;
+}
+
+.hero-logo {
+  width: 150px;
+  height: 100px;
+  object-fit: contain;
+  margin-bottom: 20px;
+}
+
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: #cceaff;
+  font-weight: bold;
+}
+
+.hero h1 {
+  font-size: clamp(43px, 12vw, 68px);
+  line-height: 1;
+  margin-top: 10px;
+}
+
+.year {
+  background: linear-gradient(135deg, #168bd9, #07518e);
+  padding: 5px 28px;
+  border-radius: 30px;
+  font-size: 20px;
+  font-weight: bold;
+  margin: 10px 0;
+}
+
+.hero p {
+  font-size: 12px;
+  color: #d4e5f1;
+}
+
+.trip-by {
+  margin-top: 35px;
+  font-size: 12px;
+}
+
+/* SECTION */
+
+.section {
+  padding: 18px 0;
+}
+
+.section-heading {
+  margin-bottom: 15px;
+}
+
+.section-heading h2 {
+  font-size: 25px;
+}
+
+.section-heading p {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* FILTER */
+
+.filters {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 13px;
+}
+
+.filter-btn {
+  border: 1px solid #55778c;
+  background: var(--card);
+  color: white;
+  padding: 10px 15px;
+  border-radius: 30px;
+  white-space: nowrap;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.filter-btn.active {
+  background: linear-gradient(135deg, #168bd9, #07518e);
+  border-color: transparent;
+}
+
+.search {
+  width: 100%;
+  padding: 13px;
+  border-radius: 12px;
+  border: 1px solid #46677c;
+  background: #10283a;
+  color: white;
+  outline: none;
+  margin-bottom: 15px;
+  font-size: 13px;
+}
+
+.search::placeholder {
+  color: #a9bdcb;
+}
+
+/* TRIP CARD */
+
+.category-title {
+  color: #77c6ff;
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin: 18px 0 10px;
+}
+
+.trip-card {
+  background: linear-gradient(120deg, #17364b, #0e2434);
+  border: 1px solid #668ba2;
+  border-radius: 15px;
+  padding: 13px;
+  margin-bottom: 10px;
+
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 7px;
+}
+
+.trip-name {
+  font-size: 14px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.trip-route {
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+
+.trip-date {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.trip-date small {
+  font-size: 8px;
+  color: var(--muted);
+}
+
+.date-badge {
+  background: linear-gradient(135deg, #168bd9, #07518e);
+  padding: 6px 10px;
+  border-radius: 25px;
+  font-size: 10px;
+  font-weight: bold;
+}
+
+.trip-price {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.trip-price small {
+  font-size: 9px;
+  color: var(--muted);
+}
+
+.trip-price strong {
+  font-size: 21px;
+}
+
+.book-btn {
+  grid-column: 1 / -1;
+  text-align: right;
+  border-top: 1px solid #ffffff25;
+  padding-top: 9px;
+  margin-top: 3px;
+  color: #78c9ff;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.empty {
+  display: none;
+  text-align: center;
+  color: var(--muted);
+  padding: 20px;
+}
+
+/* MEETING POINT */
+
+.meeting {
+  margin: 25px 0;
+  padding: 20px;
+  border-radius: 18px;
+  background: var(--card);
+  border: 1px solid #46677b;
+}
+
+.meeting h2 {
+  font-size: 21px;
+  margin-bottom: 15px;
+}
+
+.meeting-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.meeting-list div {
+  font-size: 10px;
+  color: #d4e5f1;
+}
+
+/* CONTACT */
+
+.contact {
+  background: linear-gradient(135deg, #168bd9, #07518e);
+  border-radius: 20px;
+  padding: 22px;
+  margin: 25px 0;
+}
+
+.contact h2 {
+  font-size: 25px;
+}
+
+.contact p {
+  font-size: 12px;
+  margin: 8px 0;
+}
+
+.contact-btn {
+  display: inline-block;
+  background: #071725;
+  padding: 13px 18px;
+  border-radius: 30px;
+  margin-top: 10px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.social {
+  display: flex;
+  gap: 20px;
+  margin: 20px 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+footer {
+  text-align: center;
+  padding: 15px 0 100px;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+/* BOTTOM BUTTON */
+
+.bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 99;
+  background: #071725ed;
+  padding: 12px 15px;
+  border-top: 1px solid #ffffff25;
+}
+
+.bottom-bar a {
+  display: block;
+  background: linear-gradient(135deg, #168bd9, #07518e);
+  text-align: center;
+  padding: 13px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+@media(min-width:600px) {
+  .hero-content {
+    min-height: 550px;
+  }
+
+  .trip-card {
+    grid-template-columns: 1fr auto auto;
+  }
+
+  .trip-date {
+    grid-column: 2;
+    grid-row: 1 / 3;
+  }
+
+  .trip-price {
+    grid-column: 3;
+    grid-row: 1 / 3;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container navbar">
+    <a href="#" class="logo">
+      <img src="logo.png" alt="Pandu Trip"
+           onerror="this.style.display='none'">
+      PANDU TRIP
+    </a>
+
+    <a href="#jadwal" class="nav-btn">
+      OPEN TRIP ↗
+    </a>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- HERO -->
+
+  <section class="hero">
+    <div class="hero-content">
+
+      <img src="logo.png"
+           class="hero-logo"
+           alt="Pandu Trip Logo"
+           onerror="this.style.display='none'">
+
+      <div class="eyebrow">
+        SCHEDULE LIST · OPEN TRIP
+      </div>
+
+      <h1>DESEMBER</h1>
+
+      <div class="year">2026</div>
+
+      <p>
+        Explore More, Experience More.
+        Let's Go Adventure!
+      </p>
+
+      <div class="trip-by">
+        Trip By <strong>PANDUANARAH</strong>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- JADWAL -->
+
+  <section class="section" id="jadwal">
+
+    <div class="section-heading">
+      <h2>Jadwal Open Trip</h2>
+      <p>Desember 2026 · Harga per orang</p>
+    </div>
+
+    <div class="filters">
+      <button class="filter-btn active" data-filter="all">
+        Semua Trip
+      </button>
+
+      <button class="filter-btn" data-filter="one">
+        One Day Trip
+      </button>
+
+      <button class="filter-btn" data-filter="two">
+        2 Day 1 Night
+      </button>
+    </div>
+
+    <input
+      type="search"
+      class="search"
+      id="search"
+      placeholder="Cari destinasi..."
+    >
+
+    <div id="trip-container"></div>
+
+    <div class="empty" id="empty">
+      Destinasi tidak ditemukan.
+    </div>
+
+  </section>
+
+  <!-- MEETING POINT -->
+
+  <section class="meeting">
+
+    <h2>Meeting Point</h2>
+
+    <div class="meeting-list">
+      <div>📍 Indomart Foresta BSD</div>
+      <div>📍 Halte Istana Nelayan</div>
+      <div>📍 Intermoda Cisauk BSD</div>
+      <div>📍 Halte Kebon Nanas</div>
+      <div>📍 Halte Rawabuntu Versailles</div>
+      <div>📍 Pom Vivo Tangcity</div>
+      <div>📍 Pasmod BSD</div>
+      <div>📍 Titan Center Bintaro</div>
+      <div>📍 Halte Mall SMS</div>
+      <div>📍 Cawang RS UKI</div>
+      <div>📍 Halte Flavor Alam Sutera</div>
+      <div>📍 Rute yang dilalui</div>
+    </div>
+
+  </section>
+
+  <!-- BOOKING -->
+
+  <section class="contact" id="booking">
+
+    <h2>Book Your Seat Now!</h2>
+
+    <p>
+      Booking sekarang, kuota terbatas!
+      Jangan sampai ketinggalan perjalanan
+      seru bersama Pandu Trip.
+    </p>
+
+    <a
+      class="contact-btn"
+      href="https://wa.me/6285692285248?text=Halo%20Pandu%20Trip%2C%20saya%20ingin%20bertanya%20tentang%20open%20trip."
+      target="_blank"
+    >
+      WhatsApp · 0856-9228-5248 ↗
+    </a>
+
+  </section>
+
+  <div class="social">
+    <span>Instagram: <b>pandutrip.id</b></span>
+    <span>TikTok: <b>@pandutrip</b></span>
+  </div>
+
+</main>
+
+<footer>
+  © 2026 PANDU TRIP · ADVENTURE GUIDANCE
+</footer>
+
+<div class="bottom-bar">
+  <a href="#jadwal">
+    LIHAT JADWAL & BOOKING ↗
+  </a>
+</div>
+
+<script>
+
+// DATA JADWAL TRIP
+// Harga dalam ribuan rupiah
+
+const trips = [
+
+  // ONE DAY TRIP
+
+  {type:"one",name:"Papandayan",route:"Via Cisurupan",dates:"2, 4, 5, 9, 11, 12, 14, 16, 18, 19, 21, 23, 25, 26",price:365},
+  {type:"one",name:"Gunung Gede",route:"Via Putri",dates:"19, 26",price:470},
+  {type:"one",name:"Gunung Parang",route:"Via Ferrata",dates:"19, 26",price:325},
+  {type:"one",name:"Galunggung",route:"Via Tracking",dates:"19, 26",price:395},
+  {type:"one",name:"Ciremai",route:"Via Apuy",dates:"12, 19, 26",price:530},
+  {type:"one",name:"Goa Ijar",route:"Caving",dates:"19, 26",price:620},
+  {type:"one",name:"Tebing Hawu",route:"Rappelling",dates:"12, 26",price:580},
+  {type:"one",name:"Pangalengan",route:"Rafting",dates:"26",price:395},
+  {type:"one",name:"Sunan Ibu & Curug Citambur",route:"",dates:"12, 26",price:395},
+  {type:"one",name:"Ropejump",route:"Rajamandala",dates:"12, 26",price:575},
+
+  {type:"one",name:"Pulau Pari",route:"",dates:"14, 20",price:200},
+  {type:"one",name:"Sawarna",route:"",dates:"26",price:395},
+  {type:"one",name:"Curug Ciberem",route:"",dates:"13, 19, 20",price:320},
+  {type:"one",name:"Slamet",route:"Via Bambangan / Guci Permadi",dates:"19, 26",price:525},
+  {type:"one",name:"Prau",route:"Via Patak Banteng",dates:"19, 26",price:525},
+  {type:"one",name:"Cikurai",route:"Via Tapak Gerot",dates:"13, 20, 27",price:395},
+  {type:"one",name:"Eiger Nature",route:"",dates:"13, 20, 22",price:375},
+  {type:"one",name:"Pangrango",route:"",dates:"20, 27",price:450},
+  {type:"one",name:"Geopark Ciletuh",route:"",dates:"19, 26",price:350},
+  {type:"one",name:"Ujung Genteng",route:"",dates:"19, 26",price:360},
+
+  // 2 DAY 1 NIGHT
+
+  {type:"two",name:"Batu Karas",route:"Pangandaran / Green Canyon",dates:"19, 26",price:760},
+  {type:"two",name:"Lawu",route:"Via Candi Cetho",dates:"18, 25",price:880},
+  {type:"two",name:"Prau",route:"Via Patak Banteng",dates:"11, 18, 25",price:720},
+  {type:"two",name:"Merbabu",route:"Via Suwanting",dates:"11, 18, 25",price:910},
+  {type:"two",name:"Merbabu",route:"Via Thekelan",dates:"11, 18, 25",price:875},
+  {type:"two",name:"Merbabu",route:"Via Selo",dates:"11, 18, 25",price:850},
+  {type:"two",name:"Slamet",route:"Bambangan / Guci Permadi",dates:"11, 18, 25",price:750},
+  {type:"two",name:"Sumbing",route:"Garung / Gajah Mungkur",dates:"11, 18, 25",price:720},
+  {type:"two",name:"Sindoro",route:"Via Kledung",dates:"11, 18, 25",price:720},
+  {type:"two",name:"Ciremai",route:"Via Apuy",dates:"25",price:750},
+  {type:"two",name:"Pangrango",route:"",dates:"18, 25",price:675},
+  {type:"two",name:"Gunung Gede",route:"",dates:"18, 25",price:760},
+  {type:"two",name:"Geopark & Ujung Genteng",route:"",dates:"19, 26",price:870}
+
+];
+
+// FILTER DAN SEARCH
+
+let activeFilter = "all";
+
+const container = document.getElementById("trip-container");
+const search = document.getElementById("search");
+const empty = document.getElementById("empty");
+
+function renderTrips() {
+
+  container.innerHTML = "";
+
+  const keyword = search.value.toLowerCase();
+
+  let filtered = trips.filter(trip => {
+
+    const matchType =
+      activeFilter === "all" ||
+      trip.type === activeFilter;
+
+    const matchSearch =
+      trip.name.toLowerCase().includes(keyword) ||
+      trip.route.toLowerCase().includes(keyword);
+
+    return matchType && matchSearch;
+
+  });
+
+  empty.style.display =
+    filtered.length ? "none" : "block";
+
+  const categories = [
+    {id:"one",title:"ONE DAY TRIP"},
+    {id:"two",title:"2 DAY 1 NIGHT"}
+  ];
+
+  categories.forEach(category => {
+
+    if (
+      activeFilter !== "all" &&
+      activeFilter !== category.id
+    ) return;
+
+    const categoryTrips = filtered.filter(
+      trip => trip.type === category.id
+    );
+
+    if (!categoryTrips.length) return;
+
+    const heading = document.createElement("h3");
+    heading.className = "category-title";
+    heading.textContent = category.title;
+
+    container.appendChild(heading);
+
+    categoryTrips.forEach(trip => {
+
+      const message = encodeURIComponent(
+        `Halo Pandu Trip, saya ingin booking ${trip.name} tanggal ${trip.dates} Desember 2026. Apakah slot masih tersedia?`
+      );
+
+      const card = document.createElement("article");
+      card.className = "trip-card";
+
+      const name = document.createElement("div");
+      name.innerHTML = `
+        <div class="trip-name">${trip.name}</div>
+        <div class="trip-route">${trip.route || "Destinasi pilihan Pandu Trip"}</div>
+      `;
+
+      const date = document.createElement("div");
+      date.className = "trip-date";
+      date.innerHTML = `
+        <small>TANGGAL</small>
+        <span class="date-badge">${trip.dates} DES</span>
+      `;
+
+      const price = document.createElement("div");
+      price.className = "trip-price";
+      price.innerHTML = `
+        <small>Rp</small>
+        <strong>${trip.price}K</strong>
+        <small>/PAX</small>
+      `;
+
+      const book = document.createElement("a");
+      book.className = "book-btn";
+      book.href = `https://wa.me/6285692285248?text=${message}`;
+      book.target = "_blank";
+      book.rel = "noopener";
+      book.textContent = "BOOKING VIA WHATSAPP ↗";
+
+      card.append(name, date, price, book);
+      container.appendChild(card);
+
+    });
+
+  });
+
+}
+
+// FILTER BUTTON
+
+document.querySelectorAll(".filter-btn").forEach(button => {
+
+  button.addEventListener("click", () => {
+
+    document.querySelectorAll(".filter-btn")
+      .forEach(btn => btn.classList.remove("active"));
+
+    button.classList.add("active");
+
+    activeFilter = button.dataset.filter;
+
+    renderTrips();
+
+  });
+
+});
+
+search.addEventListener("input", renderTrips);
+
+renderTrips();
+
+</script>
+
+</body>
+</html>
